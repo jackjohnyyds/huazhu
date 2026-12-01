@@ -163,6 +163,68 @@ body{
 .key.fn{background:var(--primary-soft);color:var(--primary-deep);font-size:16px}
 .key.go{background:linear-gradient(135deg,#2FB095,#1E8F74);color:#fff;font-size:15px;font-weight:700}
 .key.zero{grid-column:span 1}
+/* ===== 膳食 ===== */
+.add-type .tp.active.meal{background:var(--gold)}
+.meal-sec{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.meal-sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.meal-sec .sh .t{font-size:13px;font-weight:700}
+.meal-sec .sh .s{font-size:11px;color:var(--muted)}
+.food-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.food-cats::-webkit-scrollbar{display:none}
+.food-cats .fc{flex:none;padding:6px 13px;border-radius:99px;background:#F2F8F5;color:var(--muted);font-size:12px;border:none;font-family:inherit;cursor:pointer}
+.food-cats .fc.active{background:var(--primary);color:#fff;font-weight:600}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.food-cell{border:2px solid transparent;background:#F7FBF9;border-radius:12px;padding:9px 6px;text-align:center;cursor:pointer}
+.food-cell .fn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food-cell .fk{font-size:10px;color:var(--muted);margin-top:2px}
+.food-cell.active{border-color:var(--primary);background:#F2FBF7}
+.food-cell.active .fn{color:var(--primary-deep)}
+.gram-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gram{padding:8px 12px;border-radius:11px;background:#F2F8F5;border:2px solid transparent;font-size:13px;font-family:inherit;color:var(--text);cursor:pointer}
+.gram.active{border-color:var(--primary);background:#F2FBF7;color:var(--primary-deep);font-weight:700}
+.gram-in{width:88px;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:15px;font-family:inherit;outline:none;background:#F7FBF9}
+.gram-in:focus{border-color:var(--primary)}
+.meal-live{background:#F2FBF7;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--primary-deep);margin-top:10px;line-height:1.6}
+.meal-live b{font-size:15px}
+.meal-live .run{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.photo-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.photo-btn{display:flex;align-items:center;gap:7px;background:var(--primary-soft);color:var(--primary-deep);border:none;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.photo-btn svg{width:17px;height:17px}
+.photo-pv{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#F2F8F5;display:none}
+.photo-pv img{width:100%;height:100%;object-fit:cover}
+.photo-pv button{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:11px;line-height:1;cursor:pointer;font-family:inherit}
+/* 膳食统计 */
+.date-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 12px}
+.date-nav button{width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary-deep);border:none;font-size:16px;cursor:pointer;font-family:inherit}
+.date-nav .dl{font-size:14px;font-weight:700;min-width:128px;text-align:center}
+.nutri-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.nutri-grid .cell{background:#F7FBF9;border-radius:12px;padding:9px 6px;text-align:center}
+.nutri-grid .cell .k{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.nutri-grid .cell .v{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.nutri-grid .cell .v i{font-size:10px;font-weight:500;color:var(--muted);font-style:normal;margin-left:1px}
+.nutri-bars{display:flex;flex-direction:column;gap:9px;margin:10px 0 2px}
+.nutri-bars .brow{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.nutri-bars .brow .nm{width:42px;flex:none;color:var(--muted)}
+.nutri-bars .brow .bar{flex:1;height:8px;border-radius:99px;background:#EDF6F1;overflow:hidden}
+.nutri-bars .brow .bar i{display:block;height:100%;border-radius:99px}
+.nutri-bars .brow .pv{width:88px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
+.meal-list{margin-top:10px}
+.meal-list .mi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.meal-list .mi:last-child{border-bottom:none}
+.meal-list .ph{width:42px;height:42px;border-radius:11px;object-fit:cover;background:var(--primary-soft);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.meal-list .ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.meal-list .mid{flex:1;min-width:0}
+.meal-list .mid .n{font-size:13.5px;font-weight:600}
+.meal-list .mid .s{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-list .kc{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meal-list .del{border:none;background:none;color:var(--muted);font-size:11px;cursor:pointer;font-family:inherit;padding:2px 0 2px 4px}
+.meal-quick{display:flex;align-items:center;gap:14px}
+.meal-quick .left{flex:1;min-width:0}
+.meal-quick .big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.meal-quick .big i{font-size:11px;font-weight:500;color:var(--muted);font-style:normal;margin-left:2px}
+.meal-quick .sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.meal-quick .imgs{display:flex;gap:6px;flex:none}
+.meal-quick .imgs img{width:46px;height:46px;border-radius:11px;object-fit:cover}
 /* ===== 统计 ===== */
 .stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .stats-head .nav{width:34px;height:34px;border-radius:10px;background:var(--primary-soft);color:var(--primary-deep);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;font-family:inherit}
@@ -273,6 +335,7 @@ body{
 <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M14 4.5 19.5 10 9 20.5H3.5V15z"/></symbol>
 <symbol id="i-pig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="7" ry="5.5"/><circle cx="9.5" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M12 16.5c-1 .5-2 .5-3 0M6.5 9.5C5 8.5 4.5 6.5 5.5 5c1.5.5 2.5 2 2 3.5M17.5 9.5c1.5-1 2-3 1-4.5-1.5.5-2.5 2-2 3.5"/><path d="M19 14h2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7 10 4.5h4L15.5 7"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
 </defs>
 </svg>
 
@@ -307,6 +370,10 @@ body{
       <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E8F74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
       <div class="tx" id="autoNoteTxt"><b>还没有账单</b><br>点击下方「记一笔」，开始花猪记账</div>
       <div class="tm" id="autoNoteTime"></div>
+    </div>
+    <div class="card" id="homeMealCard">
+      <div class="card-h"><span class="t">今日膳食</span><span class="more" id="mealMore">营养分布<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      <div class="meal-quick" id="homeMealBody"></div>
     </div>
     <div class="card">
       <div class="card-h"><span class="t">本月分类支出</span><span class="more" id="catMore">查看统计<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></div>
@@ -353,19 +420,47 @@ body{
     <div class="add-type">
       <button class="tp exp active" id="typeExp">支出</button>
       <button class="tp inc" id="typeInc">收入</button>
+      <button class="tp meal" id="typeMeal">膳食</button>
     </div>
+    <div id="addMoneyWrap">
     <div class="amount-box">
       <div class="cur">¥</div>
       <div class="amt exp" id="addAmt">0.00</div>
       <div class="prompt" id="addPrompt">输入金额，自动分类记录</div>
     </div>
     <div class="cat-grid" id="addCats"></div>
+    </div>
+    <div id="addMealWrap" style="display:none">
+      <div class="meal-sec">
+        <div class="sh"><span class="t">食物类型</span><span class="s">营养按每 100g 估算</span></div>
+        <div class="food-cats" id="foodCats"></div>
+        <div class="food-grid" id="foodGrid"></div>
+      </div>
+      <div class="meal-sec">
+        <div class="sh"><span class="t">分量</span><span class="s">按可食部分估算</span></div>
+        <div class="gram-row" id="gramRow">
+          <button class="gram" data-g="50">50g</button>
+          <button class="gram" data-g="100">100g</button>
+          <button class="gram" data-g="150">150g</button>
+          <button class="gram" data-g="200">200g</button>
+          <button class="gram" data-g="300">300g</button>
+          <input class="gram-in" id="gramIn" type="number" inputmode="numeric" min="1" max="2000" placeholder="克数">
+        </div>
+        <div class="meal-live" id="mealLive">选择食物后自动计算热量与营养</div>
+        <div class="photo-row">
+          <input type="file" id="mealPhoto" accept="image/*" class="mask-file">
+          <button class="photo-btn" id="photoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cam" xlink:href="#i-cam"/></svg>拍照 / 选图</button>
+          <div class="photo-pv" id="photoPv"><img id="photoImg" alt="膳食照片"><button id="photoDel" aria-label="删除照片">×</button></div>
+        </div>
+      </div>
+    </div>
     <div class="opt-list">
       <div class="opt-row" id="optDate"><span class="k"><svg><use href="#i-cal2" xlink:href="#i-cal2"/></svg>日期</span><span class="v" id="optDateV"><span id="optDateTxt">今天</span><span class="arrow">›</span></span></div>
       <div class="opt-row" id="optAcct"><span class="k"><svg><use href="#i-wallet" xlink:href="#i-wallet"/></svg>账户</span><span class="v" id="optAcctV">现金<span class="arrow">›</span></span></div>
       <div class="opt-row" id="optTag"><span class="k"><svg><use href="#i-tag" xlink:href="#i-tag"/></svg>标签</span><span class="v" id="optTagV"><span class="tags"></span><span class="arrow">›</span></span></div>
       <div class="opt-row" id="optNote"><span class="k"><svg><use href="#i-note" xlink:href="#i-note"/></svg>备注</span><span class="v" id="optNoteV">点击填写<span class="arrow">›</span></span></div>
     </div>
+    <div class="btn-row" id="mealSaveWrap" style="display:none;margin-bottom:14px"><button class="btn primary" id="mealSave">记入膳食</button></div>
     <div class="keypad" id="keypad">
       <button class="key" data-k="1">1</button>
       <button class="key" data-k="2">2</button>
@@ -398,6 +493,23 @@ body{
       <div class="cell"><div class="k">支出</div><div class="v exp" id="stExp">¥0</div></div>
       <div class="cell"><div class="k">收入</div><div class="v inc" id="stInc">¥0</div></div>
       <div class="cell"><div class="k">结余</div><div class="v" id="stBal">¥0</div></div>
+    </div>
+    <div class="card" id="stMealCard">
+      <div class="card-h"><span class="t">每日膳食营养分布</span><span class="more" id="mealTodayBtn">回到今天</span></div>
+      <div class="date-nav">
+        <button id="mealPrev" aria-label="前一天">‹</button>
+        <div class="dl" id="mealDateLabel">今天</div>
+        <button id="mealNext" aria-label="后一天">›</button>
+      </div>
+      <div class="nutri-grid">
+        <div class="cell"><div class="k">总热量</div><div class="v" id="mealKcal">0<i>kcal</i></div></div>
+        <div class="cell"><div class="k">蛋白质</div><div class="v" id="mealP">0<i>g</i></div></div>
+        <div class="cell"><div class="k">脂肪</div><div class="v" id="mealFat">0<i>g</i></div></div>
+        <div class="cell"><div class="k">碳水</div><div class="v" id="mealCarb">0<i>g</i></div></div>
+      </div>
+      <div class="chart" id="stNutriPie"></div>
+      <div class="nutri-bars" id="mealBars"></div>
+      <div class="meal-list" id="stMealList"></div>
     </div>
     <div class="chart-box"><div class="t">每日支出</div><div class="chart" id="stTrend"></div></div>
     <div class="chart-box"><div class="t">支出分类占比</div><div class="chart" id="stPie"></div></div>
@@ -453,8 +565,9 @@ body{
     <div class="card">
       <div class="card-h"><span class="t">关于</span></div>
       <div class="small muted" style="line-height:1.8">
-        花猪记账 v1.0<br>
+        花猪记账 v1.1<br>
         数据说明：账单数据保存在本机浏览器，并自动备份至云端存储，防止丢失。可在「数据备份」中导出 JSON 文件长期留存。<br>
+        膳食记录：食物营养按每 100g 常见值估算，仅供自我参考；照片压缩后随记录保存在本机，记录过多时可导出备份。<br>
         部署于 GitHub Pages，网址保持不变。
       </div>
     </div>
@@ -515,21 +628,71 @@ const INCOME_CATS=[
 const catIcon = id => (EXPENSE_CATS.find(c=>c.id===id)||INCOME_CATS.find(c=>c.id===id)||{icon:'i-plus'}).icon;
 const catName = id => (EXPENSE_CATS.find(c=>c.id===id)||INCOME_CATS.find(c=>c.id===id)||{name:'其他'}).name;
 
+/* ================= 食物营养库（每 100g 可食部分） ================= */
+const FOODS=[
+  {id:'rice',name:'米饭',cat:'主食',kcal:116,protein:2.6,fat:0.3,carb:25.9,d:150},
+  {id:'noodle',name:'面条',cat:'主食',kcal:110,protein:4.5,fat:0.6,carb:22,d:200},
+  {id:'mantou',name:'馒头',cat:'主食',kcal:223,protein:7,fat:1.1,carb:47,d:100},
+  {id:'bread',name:'全麦面包',cat:'主食',kcal:246,protein:9,fat:3.4,carb:45,d:60},
+  {id:'porridge',name:'白粥',cat:'主食',kcal:46,protein:1.1,fat:0.2,carb:9.9,d:300},
+  {id:'sweetpotato',name:'红薯',cat:'主食',kcal:86,protein:1.6,fat:0.2,carb:20,d:150},
+  {id:'corn',name:'玉米',cat:'主食',kcal:112,protein:4,fat:1.2,carb:22.8,d:150},
+  {id:'oat',name:'燕麦',cat:'主食',kcal:377,protein:15,fat:6.7,carb:61,d:50},
+  {id:'dumpling',name:'饺子',cat:'主食',kcal:220,protein:8,fat:9,carb:25,d:150},
+  {id:'egg',name:'鸡蛋',cat:'蛋白',kcal:143,protein:13.3,fat:8.8,carb:2.8,d:100},
+  {id:'chicken',name:'鸡胸肉',cat:'蛋白',kcal:133,protein:19.4,fat:5,carb:2.5,d:100},
+  {id:'beef',name:'牛肉',cat:'蛋白',kcal:125,protein:19.9,fat:4.2,carb:2,d:100},
+  {id:'pork',name:'猪瘦肉',cat:'蛋白',kcal:143,protein:20.3,fat:6.2,carb:1.5,d:100},
+  {id:'fish',name:'鱼',cat:'蛋白',kcal:104,protein:17.6,fat:4.1,carb:0,d:150},
+  {id:'shrimp',name:'虾',cat:'蛋白',kcal:93,protein:18.6,fat:0.8,carb:2.8,d:100},
+  {id:'tofu',name:'豆腐',cat:'蛋白',kcal:82,protein:8.1,fat:3.7,carb:3.8,d:150},
+  {id:'milk',name:'牛奶',cat:'蛋白',kcal:54,protein:3,fat:3.2,carb:3.4,d:250},
+  {id:'yogurt',name:'酸奶',cat:'蛋白',kcal:72,protein:2.5,fat:2.7,carb:9.3,d:200},
+  {id:'broccoli',name:'西兰花',cat:'蔬菜',kcal:36,protein:4.1,fat:0.6,carb:4.3,d:150},
+  {id:'greens',name:'青菜',cat:'蔬菜',kcal:15,protein:1.5,fat:0.3,carb:2.7,d:200},
+  {id:'tomato',name:'番茄',cat:'蔬菜',kcal:20,protein:0.9,fat:0.2,carb:4,d:150},
+  {id:'cucumber',name:'黄瓜',cat:'蔬菜',kcal:16,protein:0.8,fat:0.2,carb:2.9,d:150},
+  {id:'apple',name:'苹果',cat:'水果',kcal:53,protein:0.4,fat:0.2,carb:13.7,d:200},
+  {id:'banana',name:'香蕉',cat:'水果',kcal:93,protein:1.4,fat:0.2,carb:22,d:120},
+  {id:'orange',name:'橙子',cat:'水果',kcal:48,protein:0.8,fat:0.2,carb:11.1,d:200},
+  {id:'nuts',name:'坚果',cat:'其他',kcal:600,protein:15,fat:50,carb:20,d:30},
+  {id:'milktea',name:'奶茶',cat:'其他',kcal:90,protein:1,fat:3,carb:15,d:400},
+  {id:'coffee',name:'咖啡',cat:'其他',kcal:3,protein:0.1,fat:0.1,carb:0.4,d:300},
+  {id:'friedchicken',name:'炸鸡',cat:'其他',kcal:279,protein:22,fat:17,carb:9,d:150},
+  {id:'fries',name:'薯条',cat:'其他',kcal:312,protein:3.4,fat:15,carb:41,d:100},
+  {id:'cake',name:'蛋糕',cat:'其他',kcal:350,protein:4,fat:15,carb:45,d:80},
+  {id:'cola',name:'可乐',cat:'其他',kcal:43,protein:0,fat:0,carb:10.6,d:330}
+];
+const FOOD_CATS=['主食','蛋白','蔬菜','水果','其他'];
+
 /* ================= 数据模型 ================= */
 const LS_KEY='huazhu.ledger', LS_CID='huazhu.cloudId', LS_CTS='huazhu.cloudTs';
 const defaultLedger=()=>({
   v:1,
   accounts:[{id:'ac1',name:'现金'},{id:'ac2',name:'微信'},{id:'ac3',name:'支付宝'},{id:'ac4',name:'银行卡'}],
   tags:['家庭支出','餐饮','人情'],
-  entries:[]
+  entries:[],
+  meals:[]
 });
 let ledger=loadLedger();
 function loadLedger(){
-  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ return d; } } }catch(e){}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ if(!Array.isArray(d.meals)) d.meals=[]; return d; } } }catch(e){}
   return defaultLedger();
 }
 function saveLedger(d,markDirty=true){
-  ledger=d; try{ localStorage.setItem(LS_KEY,JSON.stringify(d)); }catch(e){}
+  ledger=d;
+  const persist=()=>localStorage.setItem(LS_KEY,JSON.stringify(d));
+  try{ persist(); }
+  catch(e){
+    /* 本地空间不足：清理最早的膳食照片后重试，账单本身不丢 */
+    try{
+      const ms=[...(d.meals||[])].sort((a,b)=>a.createdAt-b.createdAt);
+      let dropped=0;
+      for(const m of ms){ if(m.photo){ m.photo=''; dropped++; if(dropped>=30) break; } }
+      persist();
+      if(dropped) toast('本地空间已满，已清理 '+dropped+' 张旧膳食照片');
+    }catch(e2){ toast('本地存储已满，建议先导出备份'); }
+  }
   if(markDirty) scheduleSync();
 }
 /* 统计辅助 */
@@ -579,6 +742,7 @@ async function cloudPull(){
     const j=await resp.json();
     const remote=j&&j.data&&j.data.ledger;
     if(!remote||!remote.v){ throw new Error('bad data'); }
+    if(!Array.isArray(remote.meals)) remote.meals=[];
     const localTs=Number(localStorage.getItem(LS_CTS)||0);
     const remoteTs=Date.parse(j.data.savedAt)||0;
     if(remoteTs<localTs){
@@ -648,9 +812,27 @@ function renderHome(){
     const ic=catIcon(e.category);
     return '<div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E8F74" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#'+ic+'" xlink:href="#'+ic+'"/></svg></div><div class="mid"><div class="n">'+catName(e.category)+'</div><div class="s">'+e.date+(e.note?' · '+esc(e.note):'')+'</div></div><div class="amt '+(e.type==='exp'?'exp':'inc')+'">'+(e.type==='exp'?'-':'+')+'¥'+fmtMoney(e.amount)+'</div></div>';
   }).join(''):'<div class="empty">还没有账单，去记一笔吧</div>';
+  renderHomeMeal();
 }
 $('#catMore').addEventListener('click',()=>showView('stats'));
 $('#moreBills').addEventListener('click',()=>showView('bills'));
+$('#mealMore').addEventListener('click',()=>{ mealDate=todayStr(); showView('stats'); });
+function mealsOn(date){ return (ledger.meals||[]).filter(m=>m.date===date); }
+function sumMeals(ms){
+  return ms.reduce((a,m)=>({kcal:a.kcal+(m.kcal||0),protein:a.protein+(m.protein||0),fat:a.fat+(m.fat||0),carb:a.carb+(m.carb||0)}),{kcal:0,protein:0,fat:0,carb:0});
+}
+function renderHomeMeal(){
+  const ms=mealsOn(todayStr());
+  if(!ms.length){
+    $('#homeMealBody').innerHTML='<div class="empty" style="padding:10px 0">今天还没有膳食记录，去「记一笔」拍张照片记一顿</div>';
+    return;
+  }
+  const t=sumMeals(ms);
+  const photos=ms.filter(m=>m.photo).slice(-3).map(m=>'<img src="'+m.photo+'" alt="膳食照片">').join('');
+  $('#homeMealBody').innerHTML=
+    '<div class="left"><div class="big">'+Math.round(t.kcal)+'<i>kcal</i></div><div class="sub">'+ms.length+' 条记录 · 蛋白 '+t.protein.toFixed(0)+'g · 脂肪 '+t.fat.toFixed(0)+'g · 碳水 '+t.carb.toFixed(0)+'g</div></div>'+
+    (photos?'<div class="imgs">'+photos+'</div>':'');
+}
 
 /* ================= 账单 ================= */
 let billsTab='flow', billsFilter='all', calY=new Date().getFullYear(), calM=new Date().getMonth()+1, calSel=todayStr();
@@ -760,8 +942,109 @@ function renderAddCats(){
     addCat=c.dataset.c; renderAddCats(); setAddAmt();
   }));
 }
-$('#typeExp').addEventListener('click',()=>{ addType='exp'; $('#typeExp').classList.add('active'); $('#typeInc').classList.remove('active'); renderAddCats(); setAddAmt(); });
-$('#typeInc').addEventListener('click',()=>{ addType='inc'; $('#typeInc').classList.add('active'); $('#typeExp').classList.remove('active'); renderAddCats(); setAddAmt(); });
+$('#typeExp').addEventListener('click',()=>setAddMode('exp'));
+$('#typeInc').addEventListener('click',()=>setAddMode('inc'));
+$('#typeMeal').addEventListener('click',()=>setAddMode('meal'));
+let addMode='exp', foodCat='主食', addFood='rice', addGrams=150, addPhoto='';
+const foodOf = id => FOODS.find(f=>f.id===id)||FOODS[0];
+function setAddMode(mode){
+  addMode=mode;
+  const isMeal=mode==='meal';
+  if(!isMeal) addType=mode;
+  $('#typeExp').classList.toggle('active',mode==='exp');
+  $('#typeInc').classList.toggle('active',mode==='inc');
+  $('#typeMeal').classList.toggle('active',isMeal);
+  $('#addMoneyWrap').style.display=isMeal?'none':'';
+  $('#addMealWrap').style.display=isMeal?'':'none';
+  $('#mealSaveWrap').style.display=isMeal?'flex':'none';
+  $('#keypad').style.display=isMeal?'none':'grid';
+  $('#optAcct').style.display=isMeal?'none':'';
+  $('#optTag').style.display=isMeal?'none':'';
+  if(isMeal) renderMealComposer(); else { renderAddCats(); setAddAmt(); }
+}
+function renderMealComposer(){
+  renderFoodCats(); renderFoodGrid(); syncGramUI(); renderMealLive(); renderPhoto();
+}
+function renderFoodCats(){
+  $('#foodCats').innerHTML=FOOD_CATS.map(c=>'<button class="fc'+(c===foodCat?' active':'')+'" data-fc="'+c+'">'+c+'</button>').join('');
+  $$('#foodCats .fc').forEach(b=>b.addEventListener('click',()=>{
+    foodCat=b.dataset.fc;
+    const f=FOODS.find(x=>x.cat===foodCat);
+    if(f){ addFood=f.id; addGrams=f.d; }
+    renderFoodCats(); renderFoodGrid(); syncGramUI(); renderMealLive();
+  }));
+}
+function renderFoodGrid(){
+  const list=FOODS.filter(f=>f.cat===foodCat);
+  if(!list.some(f=>f.id===addFood)&&list.length){ addFood=list[0].id; addGrams=list[0].d; }
+  $('#foodGrid').innerHTML=list.map(f=>'<div class="food-cell'+(f.id===addFood?' active':'')+'" data-f="'+f.id+'"><div class="fn">'+f.name+'</div><div class="fk">'+f.kcal+' kcal/100g</div></div>').join('');
+  $$('#foodGrid .food-cell').forEach(c=>c.addEventListener('click',()=>{
+    addFood=c.dataset.f; addGrams=foodOf(addFood).d;
+    renderFoodGrid(); syncGramUI(); renderMealLive();
+  }));
+}
+function syncGramUI(){
+  $$('#gramRow .gram').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===Number(addGrams)));
+  $('#gramIn').value=addGrams;
+}
+$$('#gramRow .gram').forEach(b=>b.addEventListener('click',()=>{ addGrams=Number(b.dataset.g); syncGramUI(); renderMealLive(); }));
+$('#gramIn').addEventListener('input',()=>{
+  const v=Number($('#gramIn').value);
+  if(v>=1&&v<=2000){ addGrams=v; $$('#gramRow .gram').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===v)); renderMealLive(); }
+});
+function mealNutri(f,g){ const k=(Number(g)||0)/100; return {kcal:f.kcal*k,protein:f.protein*k,fat:f.fat*k,carb:f.carb*k}; }
+function renderMealLive(){
+  const f=foodOf(addFood), n=mealNutri(f,addGrams), t=sumMeals(mealsOn(todayStr()));
+  $('#mealLive').innerHTML='<b>'+f.name+' '+addGrams+'g</b> ≈ '+Math.round(n.kcal)+' kcal · 蛋白 '+n.protein.toFixed(1)+'g · 脂肪 '+n.fat.toFixed(1)+'g · 碳水 '+n.carb.toFixed(1)+'g'+
+    '<span class="run">今日已记 '+mealsOn(todayStr()).length+' 条 · 共 '+Math.round(t.kcal)+' kcal</span>';
+}
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const max=380, w0=img.naturalWidth||img.width, h0=img.naturalHeight||img.height;
+      const s=Math.min(1,max/Math.max(w0,h0));
+      const w=Math.max(1,Math.round(w0*s)), h=Math.max(1,Math.round(h0*s));
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg',0.5));
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error('decode')); };
+    img.src=url;
+  });
+}
+function renderPhoto(){
+  const pv=$('#photoPv'); if(!pv) return;
+  if(addPhoto){ $('#photoImg').src=addPhoto; pv.style.display='block'; }
+  else { $('#photoImg').removeAttribute('src'); pv.style.display='none'; }
+}
+$('#photoBtn').addEventListener('click',()=>$('#mealPhoto').click());
+$('#mealPhoto').addEventListener('change',async ev=>{
+  const f=ev.target.files&&ev.target.files[0]; ev.target.value='';
+  if(!f) return;
+  try{ addPhoto=await compressImage(f); renderPhoto(); }
+  catch(e){ toast('照片读取失败，换一张试试'); }
+});
+$('#photoDel').addEventListener('click',()=>{ addPhoto=''; renderPhoto(); });
+function saveMeal(){
+  const f=foodOf(addFood), g=Number(addGrams);
+  if(!(g>=1&&g<=2000)){ toast('请填写 1–2000 克的分量'); return false; }
+  if(!addDate){ toast('请选择日期'); return false; }
+  const n=mealNutri(f,g);
+  if(!Array.isArray(ledger.meals)) ledger.meals=[];
+  ledger.meals.push({ id:uid(), date:addDate, foodId:f.id, food:f.name, grams:g,
+    kcal:Math.round(n.kcal), protein:Math.round(n.protein*10)/10, fat:Math.round(n.fat*10)/10, carb:Math.round(n.carb*10)/10,
+    photo:addPhoto||'', note:addNote||'', createdAt:Date.now() });
+  saveLedger(ledger);
+  toast('已记入 '+f.name+' '+g+'g · '+Math.round(n.kcal)+' kcal');
+  addPhoto=''; renderPhoto(); renderMealLive(); renderHomeMeal();
+  return true;
+}
+$('#mealSave').addEventListener('click',()=>{ saveMeal(); });
 /* 键盘 */
 $('#keypad').addEventListener('click',ev=>{
   const k=ev.target.closest('.key'); if(!k) return;
@@ -828,6 +1111,7 @@ $('#optNote').addEventListener('click',()=>{
 /* ================= 统计 ================= */
 let stY=new Date().getFullYear(), stM=new Date().getMonth()+1;
 let trendChart=null, pieChart=null;
+let mealDate=todayStr(), nutriChart=null;
 $('#stPrev').addEventListener('click',()=>{ stM--; if(stM===0){stM=12;stY--;} renderStats(); });
 $('#stNext').addEventListener('click',()=>{ stM++; if(stM===13){stM=1;stY++;} renderStats(); });
 function renderStats(){
@@ -878,6 +1162,64 @@ function renderStats(){
       itemStyle:{borderColor:'#fff',borderWidth:2,borderRadius:6},
       label:{show:false}, emphasis:{label:{show:true,fontSize:12,fontWeight:700,formatter:p=>p.name+'\n'+p.percent+'%'}},
       data:pieData.length?pieData:[{name:'暂无支出',value:1}]}]
+  });
+  renderMealStats();
+}
+
+/* ================= 膳食统计 ================= */
+const NUTRI_REFS={protein:60,fat:60,carb:300};
+function shiftMeal(n){
+  const d=new Date(mealDate+'T00:00:00'); d.setDate(d.getDate()+n);
+  if(n>0&&fmtDate(d)>todayStr()){ toast('还没到那一天'); return; }
+  mealDate=fmtDate(d); renderMealStats();
+}
+$('#mealPrev').addEventListener('click',()=>shiftMeal(-1));
+$('#mealNext').addEventListener('click',()=>shiftMeal(1));
+$('#mealTodayBtn').addEventListener('click',()=>{ mealDate=todayStr(); renderMealStats(); });
+function renderMealStats(){
+  const ds=mealDate, dt=new Date(ds+'T00:00:00');
+  $('#mealDateLabel').textContent=(ds===todayStr()?'今天 · ':'')+(dt.getMonth()+1)+'月'+dt.getDate()+'日 周'+'日一二三四五六'[dt.getDay()];
+  const ms=mealsOn(ds), t=sumMeals(ms);
+  $('#mealKcal').innerHTML=Math.round(t.kcal)+'<i>kcal</i>';
+  $('#mealP').innerHTML=t.protein.toFixed(1)+'<i>g</i>';
+  $('#mealFat').innerHTML=t.fat.toFixed(1)+'<i>g</i>';
+  $('#mealCarb').innerHTML=t.carb.toFixed(1)+'<i>g</i>';
+  /* 参考量表 */
+  const refRows=[['蛋白质',t.protein,NUTRI_REFS.protein,'#2BAE8F'],['脂肪',t.fat,NUTRI_REFS.fat,'#F0B35A'],['碳水',t.carb,NUTRI_REFS.carb,'#7FB8E5']];
+  $('#mealBars').innerHTML=refRows.map(r=>{
+    const pct=Math.min(100,Math.round(r[1]/r[2]*100));
+    return '<div class="brow"><div class="nm">'+r[0]+'</div><div class="bar"><i style="width:'+pct+'%;background:'+r[3]+'"></i></div><div class="pv">'+r[1].toFixed(0)+'/'+r[2]+'g · '+pct+'%</div></div>';
+  }).join('');
+  /* 列表 */
+  $('#stMealList').innerHTML=ms.length?ms.map(m=>{
+    const ph=m.photo?'<img src="'+m.photo+'" alt="膳食照片" data-img="'+m.id+'">':'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E8F74" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bowl" xlink:href="#i-bowl"/></svg>';
+    return '<div class="mi"><div class="ph">'+ph+'</div><div class="mid"><div class="n">'+esc(m.food)+' '+m.grams+'g</div><div class="s">蛋白 '+m.protein+'g · 脂肪 '+m.fat+'g · 碳水 '+m.carb+'g'+(m.note?' · '+esc(m.note):'')+'</div></div><div class="kc">'+m.kcal+' kcal</div><button class="del" data-del="'+m.id+'">删</button></div>';
+  }).join(''):'<div class="empty" style="padding:16px 0">这天还没有膳食记录</div>';
+  $$('#stMealList .del').forEach(b=>b.addEventListener('click',()=>{
+    ledger.meals=ledger.meals.filter(m=>m.id!==b.dataset.del);
+    saveLedger(ledger); renderMealStats(); renderHomeMeal();
+  }));
+  $$('#stMealList img[data-img]').forEach(img=>img.addEventListener('click',()=>{
+    openSheet('膳食照片','<img src="'+img.src+'" alt="膳食照片" style="width:100%;border-radius:14px">');
+  }));
+  /* 饼图：三大营养素供能占比 */
+  if(typeof echarts==='undefined'){ $('#stNutriPie').innerHTML='<div class="empty">图表组件未加载</div>'; return; }
+  const energy=[
+    {name:'蛋白质',value:Math.round(t.protein*4)},
+    {name:'脂肪',value:Math.round(t.fat*9)},
+    {name:'碳水',value:Math.round(t.carb*4)}
+  ];
+  const has=energy.some(e=>e.value>0);
+  if(nutriChart){ nutriChart.dispose(); }
+  nutriChart=echarts.init($('#stNutriPie'));
+  nutriChart.setOption({
+    color:['#2BAE8F','#F0B35A','#7FB8E5'],
+    tooltip:{trigger:'item',formatter:p=>p.name+'<br>'+p.value+' kcal ('+p.percent+'%)'},
+    legend:{bottom:0,icon:'circle',itemWidth:8,itemHeight:8,textStyle:{fontSize:11,color:'#6E9187'}},
+    series:[{type:'pie',radius:['44%','68%'],center:['50%','44%'],avoidLabelOverlap:true,
+      itemStyle:{borderColor:'#fff',borderWidth:2,borderRadius:6},
+      label:{show:false},emphasis:{label:{show:true,fontSize:12,fontWeight:700,formatter:p=>p.name+'\n'+p.percent+'%'}},
+      data:has?energy:[{name:'暂无记录',value:1,itemStyle:{color:'#DCEFE6'},tooltip:{show:false}}]}]
   });
 }
 
@@ -934,6 +1276,7 @@ $('#importFile').addEventListener('change',ev=>{
     try{
       const d=JSON.parse(r.result);
       if(!d||!d.v||!Array.isArray(d.entries)) throw new Error('bad');
+      if(!Array.isArray(d.meals)) d.meals=[];
       if(!confirm('导入将覆盖当前全部账单数据，确定继续？')) return;
       saveLedger(d,false);
       localStorage.setItem(LS_CTS,String(Date.now()));
