@@ -182,8 +182,28 @@ body{
 .gram-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gram{padding:8px 12px;border-radius:11px;background:#F2F8F5;border:2px solid transparent;font-size:13px;font-family:inherit;color:var(--text);cursor:pointer}
 .gram.active{border-color:var(--primary);background:#F2FBF7;color:var(--primary-deep);font-weight:700}
+.gram.custom{border:1.5px dashed #B9D8CC;background:#fff;color:var(--primary-deep)}
+.gram.custom.active{border-style:solid;border-color:var(--primary);background:#F2FBF7}
 .gram-in{width:88px;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:15px;font-family:inherit;outline:none;background:#F7FBF9}
 .gram-in:focus{border-color:var(--primary)}
+.food-cell.add{border:2px dashed #B9D8CC;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--primary-deep);font-size:12.5px;font-weight:600;min-height:62px}
+.food-cell.add .plus{font-size:17px;line-height:1;margin-right:3px}
+.food-cell.custom{position:relative}
+.food-cell.custom .cx{position:absolute;top:2px;right:3px;width:18px;height:18px;border-radius:50%;background:#EDF4F0;color:#8AA9A0;font-size:11px;line-height:18px;text-align:center;cursor:pointer;font-family:inherit;border:none;padding:0}
+.food-cell.custom .cx:hover{background:#FBDDD7;color:#E5664F}
+/* 自定义表单 */
+.cform .form-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cform .form-row label{width:54px;flex:none;font-size:13px;color:var(--muted)}
+.cform .form-row input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;outline:none;background:#F7FBF9;min-width:0}
+.cform .form-row input:focus{border-color:var(--primary)}
+.cform .form-row .srow{gap:6px}
+.cform .form-row .pick{padding:7px 11px;font-size:12.5px}
+.cform .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.cform .fg label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.cform .fg input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;outline:none;background:#F7FBF9;min-width:0}
+.cform .fg input:focus{border-color:var(--primary)}
+.cform input[type=number]::-webkit-inner-spin-button,.cform input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cform input[type=number]{-moz-appearance:textfield}
 .meal-live{background:#F2FBF7;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--primary-deep);margin-top:10px;line-height:1.6}
 .meal-live b{font-size:15px}
 .meal-live .run{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
@@ -432,7 +452,7 @@ body{
     </div>
     <div id="addMealWrap" style="display:none">
       <div class="meal-sec">
-        <div class="sh"><span class="t">食物类型</span><span class="s">营养按每 100g 估算</span></div>
+        <div class="sh"><span class="t">食物类型</span><span class="s">按每 100g 估算 · 可自定义</span></div>
         <div class="food-cats" id="foodCats"></div>
         <div class="food-grid" id="foodGrid"></div>
       </div>
@@ -444,7 +464,7 @@ body{
           <button class="gram" data-g="150">150g</button>
           <button class="gram" data-g="200">200g</button>
           <button class="gram" data-g="300">300g</button>
-          <input class="gram-in" id="gramIn" type="number" inputmode="numeric" min="1" max="2000" placeholder="克数">
+          <button class="gram custom" data-g="custom" id="gramCustom">自定义</button>
         </div>
         <div class="meal-live" id="mealLive">选择食物后自动计算热量与营养</div>
         <div class="photo-row">
@@ -672,11 +692,12 @@ const defaultLedger=()=>({
   accounts:[{id:'ac1',name:'现金'},{id:'ac2',name:'微信'},{id:'ac3',name:'支付宝'},{id:'ac4',name:'银行卡'}],
   tags:['家庭支出','餐饮','人情'],
   entries:[],
-  meals:[]
+  meals:[],
+  customFoods:[]
 });
 let ledger=loadLedger();
 function loadLedger(){
-  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ if(!Array.isArray(d.meals)) d.meals=[]; return d; } } }catch(e){}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ if(!Array.isArray(d.meals)) d.meals=[]; if(!Array.isArray(d.customFoods)) d.customFoods=[]; return d; } } }catch(e){}
   return defaultLedger();
 }
 function saveLedger(d,markDirty=true){
@@ -743,6 +764,7 @@ async function cloudPull(){
     const remote=j&&j.data&&j.data.ledger;
     if(!remote||!remote.v){ throw new Error('bad data'); }
     if(!Array.isArray(remote.meals)) remote.meals=[];
+    if(!Array.isArray(remote.customFoods)) remote.customFoods=[];
     const localTs=Number(localStorage.getItem(LS_CTS)||0);
     const remoteTs=Date.parse(j.data.savedAt)||0;
     if(remoteTs<localTs){
@@ -946,7 +968,8 @@ $('#typeExp').addEventListener('click',()=>setAddMode('exp'));
 $('#typeInc').addEventListener('click',()=>setAddMode('inc'));
 $('#typeMeal').addEventListener('click',()=>setAddMode('meal'));
 let addMode='exp', foodCat='主食', addFood='rice', addGrams=150, addPhoto='';
-const foodOf = id => FOODS.find(f=>f.id===id)||FOODS[0];
+const foodOf = id => allFoods().find(f=>f.id===id)||FOODS[0];
+function allFoods(){ return FOODS.concat(Array.isArray(ledger.customFoods)?ledger.customFoods:[]); }
 function setAddMode(mode){
   addMode=mode;
   const isMeal=mode==='meal';
@@ -969,29 +992,92 @@ function renderFoodCats(){
   $('#foodCats').innerHTML=FOOD_CATS.map(c=>'<button class="fc'+(c===foodCat?' active':'')+'" data-fc="'+c+'">'+c+'</button>').join('');
   $$('#foodCats .fc').forEach(b=>b.addEventListener('click',()=>{
     foodCat=b.dataset.fc;
-    const f=FOODS.find(x=>x.cat===foodCat);
+    const f=allFoods().find(x=>x.cat===foodCat);
     if(f){ addFood=f.id; addGrams=f.d; }
     renderFoodCats(); renderFoodGrid(); syncGramUI(); renderMealLive();
   }));
 }
 function renderFoodGrid(){
-  const list=FOODS.filter(f=>f.cat===foodCat);
+  const list=allFoods().filter(f=>f.cat===foodCat);
   if(!list.some(f=>f.id===addFood)&&list.length){ addFood=list[0].id; addGrams=list[0].d; }
-  $('#foodGrid').innerHTML=list.map(f=>'<div class="food-cell'+(f.id===addFood?' active':'')+'" data-f="'+f.id+'"><div class="fn">'+f.name+'</div><div class="fk">'+f.kcal+' kcal/100g</div></div>').join('');
-  $$('#foodGrid .food-cell').forEach(c=>c.addEventListener('click',()=>{
+  let html=list.map(f=>'<div class="food-cell'+(f.id===addFood?' active':'')+(f.custom?' custom':'')+'" data-f="'+f.id+'"><div class="fn">'+esc(f.name)+'</div><div class="fk">'+f.kcal+' kcal/100g</div>'+(f.custom?'<button class="cx" data-cx="'+f.id+'" aria-label="删除自定义食物">×</button>':'')+'</div>').join('');
+  html+='<div class="food-cell add" id="foodAdd"><span class="plus">＋</span>自定义</div>';
+  $('#foodGrid').innerHTML=html;
+  $$('#foodGrid .food-cell[data-f]').forEach(c=>c.addEventListener('click',ev=>{
+    if(ev.target.closest('.cx')) return;
     addFood=c.dataset.f; addGrams=foodOf(addFood).d;
     renderFoodGrid(); syncGramUI(); renderMealLive();
   }));
+  $$('#foodGrid .cx').forEach(b=>b.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    const id=b.dataset.cx;
+    const f=allFoods().find(x=>x.id===id); if(!f) return;
+    if(!confirm('删除自定义食物「'+f.name+'」？已记录的膳食不会受影响。')) return;
+    ledger.customFoods=ledger.customFoods.filter(x=>x.id!==id);
+    saveLedger(ledger);
+    if(addFood===id){ const first=allFoods().find(x=>x.cat===foodCat); if(first){ addFood=first.id; addGrams=first.d; } }
+    renderFoodGrid(); syncGramUI(); renderMealLive();
+    toast('已删除「'+f.name+'」');
+  }));
+  $('#foodAdd').addEventListener('click',()=>openCustomFood());
 }
 function syncGramUI(){
-  $$('#gramRow .gram').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===Number(addGrams)));
-  $('#gramIn').value=addGrams;
+  const v=Number(addGrams), preset=[50,100,150,200,300].includes(v);
+  $$('#gramRow .gram[data-g]:not([data-g="custom"])').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===v));
+  const c=$('#gramCustom');
+  c.classList.toggle('active',!preset);
+  c.textContent=preset?'自定义':v+'g 自定义';
 }
-$$('#gramRow .gram').forEach(b=>b.addEventListener('click',()=>{ addGrams=Number(b.dataset.g); syncGramUI(); renderMealLive(); }));
-$('#gramIn').addEventListener('input',()=>{
-  const v=Number($('#gramIn').value);
-  if(v>=1&&v<=2000){ addGrams=v; $$('#gramRow .gram').forEach(b=>b.classList.toggle('active',Number(b.dataset.g)===v)); renderMealLive(); }
+$$('#gramRow .gram[data-g]:not([data-g="custom"])').forEach(b=>b.addEventListener('click',()=>{ addGrams=Number(b.dataset.g); syncGramUI(); renderMealLive(); }));
+$('#gramCustom').addEventListener('click',()=>{
+  openSheet('自定义分量','<div class="cform"><div class="form-row"><label>克数</label><input id="gIn" type="number" inputmode="numeric" min="1" max="2000" value="'+addGrams+'"></div><div class="small muted">按可食部分估算，1–2000 克</div><div class="btn-row mt12"><button class="btn primary" id="gOk">确定</button></div></div>');
+  const inp=$('#gIn');
+  setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} },100);
+  $('#gOk').addEventListener('click',()=>{
+    const v=Number(inp.value);
+    if(!(v>=1&&v<=2000)){ toast('请填写 1–2000 克'); return; }
+    addGrams=Math.round(v); closeSheet(); syncGramUI(); renderMealLive();
+  });
+  inp.addEventListener('keydown',ev=>{ if(ev.key==='Enter') $('#gOk').click(); });
 });
+function openCustomFood(){
+  const cfCat={v:foodCat};
+  openSheet('自定义食物',
+    '<div class="cform">'+
+      '<div class="form-row"><label>名称</label><input id="cfName" maxlength="10" placeholder="如：杂粮饭"></div>'+
+      '<div class="form-row" style="align-items:flex-start"><label style="padding-top:6px">分类</label><div class="srow" id="cfCats">'+FOOD_CATS.map(c=>'<button class="pick'+(c===cfCat.v?' active':'')+'" data-val="'+c+'">'+c+'</button>').join('')+'</div></div>'+
+      '<div class="form-grid">'+
+        '<div class="fg"><label>热量 kcal/100g</label><input id="cfKcal" type="number" inputmode="decimal" placeholder="116"></div>'+
+        '<div class="fg"><label>蛋白质 g/100g</label><input id="cfP" type="number" inputmode="decimal" placeholder="0"></div>'+
+        '<div class="fg"><label>脂肪 g/100g</label><input id="cfF" type="number" inputmode="decimal" placeholder="0"></div>'+
+        '<div class="fg"><label>碳水 g/100g</label><input id="cfC" type="number" inputmode="decimal" placeholder="0"></div>'+
+      '</div>'+
+      '<div class="small muted mt8">按每 100g 填写，只填热量也可以，其余按 0 计</div>'+
+      '<div class="btn-row mt12"><button class="btn primary" id="cfSave">保存并选用</button></div>'+
+    '</div>',
+    v=>{ cfCat.v=v; $$('#cfCats .pick').forEach(p=>p.classList.toggle('active',p.dataset.val===v)); return false; }
+  );
+  const nameInp=$('#cfName');
+  setTimeout(()=>{ try{ nameInp.focus(); }catch(e){} },100);
+  $('#cfSave').addEventListener('click',()=>{
+    const nm=nameInp.value.trim();
+    if(!nm){ toast('请填写食物名称'); return; }
+    if(nm.length>10){ toast('名称最多 10 个字'); return; }
+    if(allFoods().some(f=>f.name===nm)){ toast('已有同名食物'); return; }
+    const kcal=Number($('#cfKcal').value);
+    if(!(kcal>0&&kcal<=900)){ toast('请填写 1–900 之间的热量'); return; }
+    const num=(sel,max)=>{ const v=Number($(sel).value); return v>=0&&v<=max?Math.round(v*10)/10:0; };
+    const cf={ id:'cf'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:nm, cat:cfCat.v,
+      kcal:Math.round(kcal), protein:num('#cfP',100), fat:num('#cfF',100), carb:num('#cfC',100), d:100, custom:true };
+    if(!Array.isArray(ledger.customFoods)) ledger.customFoods=[];
+    ledger.customFoods.push(cf);
+    saveLedger(ledger);
+    addFood=cf.id; addGrams=100; foodCat=cf.cat;
+    closeSheet();
+    renderFoodCats(); renderFoodGrid(); syncGramUI(); renderMealLive();
+    toast('已添加「'+nm+'」');
+  });
+}
 function mealNutri(f,g){ const k=(Number(g)||0)/100; return {kcal:f.kcal*k,protein:f.protein*k,fat:f.fat*k,carb:f.carb*k}; }
 function renderMealLive(){
   const f=foodOf(addFood), n=mealNutri(f,addGrams), t=sumMeals(mealsOn(todayStr()));
@@ -1277,6 +1363,7 @@ $('#importFile').addEventListener('change',ev=>{
       const d=JSON.parse(r.result);
       if(!d||!d.v||!Array.isArray(d.entries)) throw new Error('bad');
       if(!Array.isArray(d.meals)) d.meals=[];
+      if(!Array.isArray(d.customFoods)) d.customFoods=[];
       if(!confirm('导入将覆盖当前全部账单数据，确定继续？')) return;
       saveLedger(d,false);
       localStorage.setItem(LS_CTS,String(Date.now()));
