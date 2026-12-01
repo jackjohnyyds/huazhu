@@ -224,10 +224,10 @@ body{
 .nutri-grid .cell .v i{font-size:10px;font-weight:500;color:var(--muted);font-style:normal;margin-left:1px}
 .nutri-bars{display:flex;flex-direction:column;gap:9px;margin:10px 0 2px}
 .nutri-bars .brow{display:flex;align-items:center;gap:8px;font-size:11.5px}
-.nutri-bars .brow .nm{width:42px;flex:none;color:var(--muted)}
+.nutri-bars .brow .nm{width:56px;flex:none;color:var(--muted)}
 .nutri-bars .brow .bar{flex:1;height:8px;border-radius:99px;background:#EDF6F1;overflow:hidden}
 .nutri-bars .brow .bar i{display:block;height:100%;border-radius:99px}
-.nutri-bars .brow .pv{width:88px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
+.nutri-bars .brow .pv{width:104px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
 .meal-list{margin-top:10px}
 .meal-list .mi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .meal-list .mi:last-child{border-bottom:none}
@@ -235,7 +235,7 @@ body{
 .meal-list .ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .meal-list .mid{flex:1;min-width:0}
 .meal-list .mid .n{font-size:13.5px;font-weight:600}
-.meal-list .mid .s{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-list .mid .s{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.5;white-space:normal}
 .meal-list .kc{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .meal-list .del{border:none;background:none;color:var(--muted);font-size:11px;cursor:pointer;font-family:inherit;padding:2px 0 2px 4px}
 .meal-quick{display:flex;align-items:center;gap:14px}
@@ -526,6 +526,10 @@ body{
         <div class="cell"><div class="k">蛋白质</div><div class="v" id="mealP">0<i>g</i></div></div>
         <div class="cell"><div class="k">脂肪</div><div class="v" id="mealFat">0<i>g</i></div></div>
         <div class="cell"><div class="k">碳水</div><div class="v" id="mealCarb">0<i>g</i></div></div>
+        <div class="cell"><div class="k">膳食纤维</div><div class="v" id="mealFiber">0<i>g</i></div></div>
+        <div class="cell"><div class="k">维生素</div><div class="v" id="mealVc">0<i>mg</i></div></div>
+        <div class="cell"><div class="k">矿物质</div><div class="v" id="mealCa">0<i>mg</i></div></div>
+        <div class="cell"><div class="k">记录</div><div class="v" id="mealCount">0<i>条</i></div></div>
       </div>
       <div class="chart" id="stNutriPie"></div>
       <div class="nutri-bars" id="mealBars"></div>
@@ -585,9 +589,9 @@ body{
     <div class="card">
       <div class="card-h"><span class="t">关于</span></div>
       <div class="small muted" style="line-height:1.8">
-        花猪记账 v1.1<br>
+        花猪记账 v1.2<br>
         数据说明：账单数据保存在本机浏览器，并自动备份至云端存储，防止丢失。可在「数据备份」中导出 JSON 文件长期留存。<br>
-        膳食记录：食物营养按每 100g 常见值估算，仅供自我参考；照片压缩后随记录保存在本机，记录过多时可导出备份。<br>
+        膳食记录：食物营养按每 100g 常见值估算，仅供自我参考；维生素以维生素 C、矿物质以钙为代表值。照片压缩后随记录保存在本机，记录过多时可导出备份。<br>
         部署于 GitHub Pages，网址保持不变。
       </div>
     </div>
@@ -650,38 +654,38 @@ const catName = id => (EXPENSE_CATS.find(c=>c.id===id)||INCOME_CATS.find(c=>c.id
 
 /* ================= 食物营养库（每 100g 可食部分） ================= */
 const FOODS=[
-  {id:'rice',name:'米饭',cat:'主食',kcal:116,protein:2.6,fat:0.3,carb:25.9,d:150},
-  {id:'noodle',name:'面条',cat:'主食',kcal:110,protein:4.5,fat:0.6,carb:22,d:200},
-  {id:'mantou',name:'馒头',cat:'主食',kcal:223,protein:7,fat:1.1,carb:47,d:100},
-  {id:'bread',name:'全麦面包',cat:'主食',kcal:246,protein:9,fat:3.4,carb:45,d:60},
-  {id:'porridge',name:'白粥',cat:'主食',kcal:46,protein:1.1,fat:0.2,carb:9.9,d:300},
-  {id:'sweetpotato',name:'红薯',cat:'主食',kcal:86,protein:1.6,fat:0.2,carb:20,d:150},
-  {id:'corn',name:'玉米',cat:'主食',kcal:112,protein:4,fat:1.2,carb:22.8,d:150},
-  {id:'oat',name:'燕麦',cat:'主食',kcal:377,protein:15,fat:6.7,carb:61,d:50},
-  {id:'dumpling',name:'饺子',cat:'主食',kcal:220,protein:8,fat:9,carb:25,d:150},
-  {id:'egg',name:'鸡蛋',cat:'蛋白',kcal:143,protein:13.3,fat:8.8,carb:2.8,d:100},
-  {id:'chicken',name:'鸡胸肉',cat:'蛋白',kcal:133,protein:19.4,fat:5,carb:2.5,d:100},
-  {id:'beef',name:'牛肉',cat:'蛋白',kcal:125,protein:19.9,fat:4.2,carb:2,d:100},
-  {id:'pork',name:'猪瘦肉',cat:'蛋白',kcal:143,protein:20.3,fat:6.2,carb:1.5,d:100},
-  {id:'fish',name:'鱼',cat:'蛋白',kcal:104,protein:17.6,fat:4.1,carb:0,d:150},
-  {id:'shrimp',name:'虾',cat:'蛋白',kcal:93,protein:18.6,fat:0.8,carb:2.8,d:100},
-  {id:'tofu',name:'豆腐',cat:'蛋白',kcal:82,protein:8.1,fat:3.7,carb:3.8,d:150},
-  {id:'milk',name:'牛奶',cat:'蛋白',kcal:54,protein:3,fat:3.2,carb:3.4,d:250},
-  {id:'yogurt',name:'酸奶',cat:'蛋白',kcal:72,protein:2.5,fat:2.7,carb:9.3,d:200},
-  {id:'broccoli',name:'西兰花',cat:'蔬菜',kcal:36,protein:4.1,fat:0.6,carb:4.3,d:150},
-  {id:'greens',name:'青菜',cat:'蔬菜',kcal:15,protein:1.5,fat:0.3,carb:2.7,d:200},
-  {id:'tomato',name:'番茄',cat:'蔬菜',kcal:20,protein:0.9,fat:0.2,carb:4,d:150},
-  {id:'cucumber',name:'黄瓜',cat:'蔬菜',kcal:16,protein:0.8,fat:0.2,carb:2.9,d:150},
-  {id:'apple',name:'苹果',cat:'水果',kcal:53,protein:0.4,fat:0.2,carb:13.7,d:200},
-  {id:'banana',name:'香蕉',cat:'水果',kcal:93,protein:1.4,fat:0.2,carb:22,d:120},
-  {id:'orange',name:'橙子',cat:'水果',kcal:48,protein:0.8,fat:0.2,carb:11.1,d:200},
-  {id:'nuts',name:'坚果',cat:'其他',kcal:600,protein:15,fat:50,carb:20,d:30},
-  {id:'milktea',name:'奶茶',cat:'其他',kcal:90,protein:1,fat:3,carb:15,d:400},
-  {id:'coffee',name:'咖啡',cat:'其他',kcal:3,protein:0.1,fat:0.1,carb:0.4,d:300},
-  {id:'friedchicken',name:'炸鸡',cat:'其他',kcal:279,protein:22,fat:17,carb:9,d:150},
-  {id:'fries',name:'薯条',cat:'其他',kcal:312,protein:3.4,fat:15,carb:41,d:100},
-  {id:'cake',name:'蛋糕',cat:'其他',kcal:350,protein:4,fat:15,carb:45,d:80},
-  {id:'cola',name:'可乐',cat:'其他',kcal:43,protein:0,fat:0,carb:10.6,d:330}
+  {id:'rice',name:'米饭',cat:'主食',kcal:116,protein:2.6,fat:0.3,carb:25.9,fiber:0.3,vc:0,ca:7,d:150},
+  {id:'noodle',name:'面条',cat:'主食',kcal:110,protein:4.5,fat:0.6,carb:22,fiber:1.2,vc:0,ca:15,d:200},
+  {id:'mantou',name:'馒头',cat:'主食',kcal:223,protein:7,fat:1.1,carb:47,fiber:1.3,vc:0,ca:20,d:100},
+  {id:'bread',name:'全麦面包',cat:'主食',kcal:246,protein:9,fat:3.4,carb:45,fiber:6,vc:0,ca:80,d:60},
+  {id:'porridge',name:'白粥',cat:'主食',kcal:46,protein:1.1,fat:0.2,carb:9.9,fiber:0.1,vc:0,ca:4,d:300},
+  {id:'sweetpotato',name:'红薯',cat:'主食',kcal:86,protein:1.6,fat:0.2,carb:20,fiber:3,vc:26,ca:30,d:150},
+  {id:'corn',name:'玉米',cat:'主食',kcal:112,protein:4,fat:1.2,carb:22.8,fiber:2.9,vc:16,ca:5,d:150},
+  {id:'oat',name:'燕麦',cat:'主食',kcal:377,protein:15,fat:6.7,carb:61,fiber:10.6,vc:0,ca:54,d:50},
+  {id:'dumpling',name:'饺子',cat:'主食',kcal:220,protein:8,fat:9,carb:25,fiber:1.2,vc:0,ca:25,d:150},
+  {id:'egg',name:'鸡蛋',cat:'蛋白',kcal:143,protein:13.3,fat:8.8,carb:2.8,fiber:0,vc:0,ca:56,d:100},
+  {id:'chicken',name:'鸡胸肉',cat:'蛋白',kcal:133,protein:19.4,fat:5,carb:2.5,fiber:0,vc:0,ca:3,d:100},
+  {id:'beef',name:'牛肉',cat:'蛋白',kcal:125,protein:19.9,fat:4.2,carb:2,fiber:0,vc:0,ca:8,d:100},
+  {id:'pork',name:'猪瘦肉',cat:'蛋白',kcal:143,protein:20.3,fat:6.2,carb:1.5,fiber:0,vc:0,ca:6,d:100},
+  {id:'fish',name:'鱼',cat:'蛋白',kcal:104,protein:17.6,fat:4.1,carb:0,fiber:0,vc:0,ca:50,d:150},
+  {id:'shrimp',name:'虾',cat:'蛋白',kcal:93,protein:18.6,fat:0.8,carb:2.8,fiber:0,vc:0,ca:62,d:100},
+  {id:'tofu',name:'豆腐',cat:'蛋白',kcal:82,protein:8.1,fat:3.7,carb:3.8,fiber:0.4,vc:0,ca:120,d:150},
+  {id:'milk',name:'牛奶',cat:'蛋白',kcal:54,protein:3,fat:3.2,carb:3.4,fiber:0,vc:1,ca:104,d:250},
+  {id:'yogurt',name:'酸奶',cat:'蛋白',kcal:72,protein:2.5,fat:2.7,carb:9.3,fiber:0,vc:1,ca:118,d:200},
+  {id:'broccoli',name:'西兰花',cat:'蔬菜',kcal:36,protein:4.1,fat:0.6,carb:4.3,fiber:1.6,vc:51,ca:50,d:150},
+  {id:'greens',name:'青菜',cat:'蔬菜',kcal:15,protein:1.5,fat:0.3,carb:2.7,fiber:1.4,vc:28,ca:90,d:200},
+  {id:'tomato',name:'番茄',cat:'蔬菜',kcal:20,protein:0.9,fat:0.2,carb:4,fiber:1.2,vc:14,ca:10,d:150},
+  {id:'cucumber',name:'黄瓜',cat:'蔬菜',kcal:16,protein:0.8,fat:0.2,carb:2.9,fiber:0.5,vc:9,ca:24,d:150},
+  {id:'apple',name:'苹果',cat:'水果',kcal:53,protein:0.4,fat:0.2,carb:13.7,fiber:1.2,vc:4,ca:4,d:200},
+  {id:'banana',name:'香蕉',cat:'水果',kcal:93,protein:1.4,fat:0.2,carb:22,fiber:1.2,vc:8,ca:7,d:120},
+  {id:'orange',name:'橙子',cat:'水果',kcal:48,protein:0.8,fat:0.2,carb:11.1,fiber:1.8,vc:33,ca:20,d:200},
+  {id:'nuts',name:'坚果',cat:'其他',kcal:600,protein:15,fat:50,carb:20,fiber:9.5,vc:0,ca:120,d:30},
+  {id:'milktea',name:'奶茶',cat:'其他',kcal:90,protein:1,fat:3,carb:15,fiber:0,vc:0,ca:30,d:400},
+  {id:'coffee',name:'咖啡',cat:'其他',kcal:3,protein:0.1,fat:0.1,carb:0.4,fiber:0,vc:0,ca:2,d:300},
+  {id:'friedchicken',name:'炸鸡',cat:'其他',kcal:279,protein:22,fat:17,carb:9,fiber:0.5,vc:0,ca:12,d:150},
+  {id:'fries',name:'薯条',cat:'其他',kcal:312,protein:3.4,fat:15,carb:41,fiber:3.8,vc:10,ca:10,d:100},
+  {id:'cake',name:'蛋糕',cat:'其他',kcal:350,protein:4,fat:15,carb:45,fiber:0.8,vc:0,ca:40,d:80},
+  {id:'cola',name:'可乐',cat:'其他',kcal:43,protein:0,fat:0,carb:10.6,fiber:0,vc:0,ca:2,d:330}
 ];
 const FOOD_CATS=['主食','蛋白','蔬菜','水果','其他'];
 
@@ -841,7 +845,8 @@ $('#moreBills').addEventListener('click',()=>showView('bills'));
 $('#mealMore').addEventListener('click',()=>{ mealDate=todayStr(); showView('stats'); });
 function mealsOn(date){ return (ledger.meals||[]).filter(m=>m.date===date); }
 function sumMeals(ms){
-  return ms.reduce((a,m)=>({kcal:a.kcal+(m.kcal||0),protein:a.protein+(m.protein||0),fat:a.fat+(m.fat||0),carb:a.carb+(m.carb||0)}),{kcal:0,protein:0,fat:0,carb:0});
+  return ms.reduce((a,m)=>({kcal:a.kcal+(m.kcal||0),protein:a.protein+(m.protein||0),fat:a.fat+(m.fat||0),carb:a.carb+(m.carb||0),
+    fiber:a.fiber+(m.fiber||0),vc:a.vc+(m.vc||0),ca:a.ca+(m.ca||0)}),{kcal:0,protein:0,fat:0,carb:0,fiber:0,vc:0,ca:0});
 }
 function renderHomeMeal(){
   const ms=mealsOn(todayStr());
@@ -852,7 +857,7 @@ function renderHomeMeal(){
   const t=sumMeals(ms);
   const photos=ms.filter(m=>m.photo).slice(-3).map(m=>'<img src="'+m.photo+'" alt="膳食照片">').join('');
   $('#homeMealBody').innerHTML=
-    '<div class="left"><div class="big">'+Math.round(t.kcal)+'<i>kcal</i></div><div class="sub">'+ms.length+' 条记录 · 蛋白 '+t.protein.toFixed(0)+'g · 脂肪 '+t.fat.toFixed(0)+'g · 碳水 '+t.carb.toFixed(0)+'g</div></div>'+
+    '<div class="left"><div class="big">'+Math.round(t.kcal)+'<i>kcal</i></div><div class="sub">'+ms.length+' 条记录 · 蛋白 '+t.protein.toFixed(0)+'g · 脂肪 '+t.fat.toFixed(0)+'g · 碳水 '+t.carb.toFixed(0)+'g · 纤维 '+t.fiber.toFixed(1)+'g</div></div>'+
     (photos?'<div class="imgs">'+photos+'</div>':'');
 }
 
@@ -1051,8 +1056,11 @@ function openCustomFood(){
         '<div class="fg"><label>蛋白质 g/100g</label><input id="cfP" type="number" inputmode="decimal" placeholder="0"></div>'+
         '<div class="fg"><label>脂肪 g/100g</label><input id="cfF" type="number" inputmode="decimal" placeholder="0"></div>'+
         '<div class="fg"><label>碳水 g/100g</label><input id="cfC" type="number" inputmode="decimal" placeholder="0"></div>'+
+        '<div class="fg"><label>膳食纤维 g/100g</label><input id="cfFiber" type="number" inputmode="decimal" placeholder="0"></div>'+
+        '<div class="fg"><label>维生素 mg/100g</label><input id="cfVc" type="number" inputmode="decimal" placeholder="0"></div>'+
+        '<div class="fg" style="grid-column:1/-1"><label>矿物质 mg/100g</label><input id="cfCa" type="number" inputmode="decimal" placeholder="0"></div>'+
       '</div>'+
-      '<div class="small muted mt8">按每 100g 填写，只填热量也可以，其余按 0 计</div>'+
+      '<div class="small muted mt8">按每 100g 填写；只填热量也可以，其余按 0 计。维生素以维生素 C 计，矿物质以钙计</div>'+
       '<div class="btn-row mt12"><button class="btn primary" id="cfSave">保存并选用</button></div>'+
     '</div>',
     v=>{ cfCat.v=v; $$('#cfCats .pick').forEach(p=>p.classList.toggle('active',p.dataset.val===v)); return false; }
@@ -1068,7 +1076,8 @@ function openCustomFood(){
     if(!(kcal>0&&kcal<=900)){ toast('请填写 1–900 之间的热量'); return; }
     const num=(sel,max)=>{ const v=Number($(sel).value); return v>=0&&v<=max?Math.round(v*10)/10:0; };
     const cf={ id:'cf'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:nm, cat:cfCat.v,
-      kcal:Math.round(kcal), protein:num('#cfP',100), fat:num('#cfF',100), carb:num('#cfC',100), d:100, custom:true };
+      kcal:Math.round(kcal), protein:num('#cfP',100), fat:num('#cfF',100), carb:num('#cfC',100),
+      fiber:num('#cfFiber',50), vc:num('#cfVc',1000), ca:num('#cfCa',2000), d:100, custom:true };
     if(!Array.isArray(ledger.customFoods)) ledger.customFoods=[];
     ledger.customFoods.push(cf);
     saveLedger(ledger);
@@ -1078,7 +1087,7 @@ function openCustomFood(){
     toast('已添加「'+nm+'」');
   });
 }
-function mealNutri(f,g){ const k=(Number(g)||0)/100; return {kcal:f.kcal*k,protein:f.protein*k,fat:f.fat*k,carb:f.carb*k}; }
+function mealNutri(f,g){ const k=(Number(g)||0)/100; return {kcal:f.kcal*k,protein:f.protein*k,fat:f.fat*k,carb:f.carb*k,fiber:(f.fiber||0)*k,vc:(f.vc||0)*k,ca:(f.ca||0)*k}; }
 function renderMealLive(){
   const f=foodOf(addFood), n=mealNutri(f,addGrams), t=sumMeals(mealsOn(todayStr()));
   $('#mealLive').innerHTML='<b>'+f.name+' '+addGrams+'g</b> ≈ '+Math.round(n.kcal)+' kcal · 蛋白 '+n.protein.toFixed(1)+'g · 脂肪 '+n.fat.toFixed(1)+'g · 碳水 '+n.carb.toFixed(1)+'g'+
@@ -1124,6 +1133,7 @@ function saveMeal(){
   if(!Array.isArray(ledger.meals)) ledger.meals=[];
   ledger.meals.push({ id:uid(), date:addDate, foodId:f.id, food:f.name, grams:g,
     kcal:Math.round(n.kcal), protein:Math.round(n.protein*10)/10, fat:Math.round(n.fat*10)/10, carb:Math.round(n.carb*10)/10,
+    fiber:Math.round(n.fiber*10)/10, vc:Math.round(n.vc), ca:Math.round(n.ca),
     photo:addPhoto||'', note:addNote||'', createdAt:Date.now() });
   saveLedger(ledger);
   toast('已记入 '+f.name+' '+g+'g · '+Math.round(n.kcal)+' kcal');
@@ -1253,7 +1263,7 @@ function renderStats(){
 }
 
 /* ================= 膳食统计 ================= */
-const NUTRI_REFS={protein:60,fat:60,carb:300};
+const NUTRI_REFS={protein:{v:60,u:'g',name:'蛋白质',c:'#2BAE8F'},fat:{v:60,u:'g',name:'脂肪',c:'#F0B35A'},carb:{v:300,u:'g',name:'碳水',c:'#7FB8E5'},fiber:{v:25,u:'g',name:'膳食纤维',c:'#67C08A'},vc:{v:100,u:'mg',name:'维生素',c:'#D98CB0'},ca:{v:800,u:'mg',name:'矿物质',c:'#9B8FE0'}};
 function shiftMeal(n){
   const d=new Date(mealDate+'T00:00:00'); d.setDate(d.getDate()+n);
   if(n>0&&fmtDate(d)>todayStr()){ toast('还没到那一天'); return; }
@@ -1270,16 +1280,21 @@ function renderMealStats(){
   $('#mealP').innerHTML=t.protein.toFixed(1)+'<i>g</i>';
   $('#mealFat').innerHTML=t.fat.toFixed(1)+'<i>g</i>';
   $('#mealCarb').innerHTML=t.carb.toFixed(1)+'<i>g</i>';
+  $('#mealFiber').innerHTML=t.fiber.toFixed(1)+'<i>g</i>';
+  $('#mealVc').innerHTML=Math.round(t.vc)+'<i>mg</i>';
+  $('#mealCa').innerHTML=Math.round(t.ca)+'<i>mg</i>';
+  $('#mealCount').innerHTML=ms.length+'<i>条</i>';
   /* 参考量表 */
-  const refRows=[['蛋白质',t.protein,NUTRI_REFS.protein,'#2BAE8F'],['脂肪',t.fat,NUTRI_REFS.fat,'#F0B35A'],['碳水',t.carb,NUTRI_REFS.carb,'#7FB8E5']];
-  $('#mealBars').innerHTML=refRows.map(r=>{
-    const pct=Math.min(100,Math.round(r[1]/r[2]*100));
-    return '<div class="brow"><div class="nm">'+r[0]+'</div><div class="bar"><i style="width:'+pct+'%;background:'+r[3]+'"></i></div><div class="pv">'+r[1].toFixed(0)+'/'+r[2]+'g · '+pct+'%</div></div>';
-  }).join('');
+  const refRows=['protein','fat','carb','fiber','vc','ca'].map(k=>{
+    const r=NUTRI_REFS[k], val=t[k], pct=Math.min(100,Math.round(val/r.v*100));
+    const dp=(k==='protein'||k==='fat'||k==='carb'||k==='fiber')?1:0;
+    return '<div class="brow"><div class="nm">'+r.name+'</div><div class="bar"><i style="width:'+pct+'%;background:'+r.c+'"></i></div><div class="pv">'+val.toFixed(dp)+'/'+r.v+r.u+' · '+pct+'%</div></div>';
+  });
+  $('#mealBars').innerHTML=refRows.join('');
   /* 列表 */
   $('#stMealList').innerHTML=ms.length?ms.map(m=>{
     const ph=m.photo?'<img src="'+m.photo+'" alt="膳食照片" data-img="'+m.id+'">':'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E8F74" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bowl" xlink:href="#i-bowl"/></svg>';
-    return '<div class="mi"><div class="ph">'+ph+'</div><div class="mid"><div class="n">'+esc(m.food)+' '+m.grams+'g</div><div class="s">蛋白 '+m.protein+'g · 脂肪 '+m.fat+'g · 碳水 '+m.carb+'g'+(m.note?' · '+esc(m.note):'')+'</div></div><div class="kc">'+m.kcal+' kcal</div><button class="del" data-del="'+m.id+'">删</button></div>';
+    return '<div class="mi"><div class="ph">'+ph+'</div><div class="mid"><div class="n">'+esc(m.food)+' '+m.grams+'g</div><div class="s">蛋白 '+m.protein+'g · 脂肪 '+m.fat+'g · 碳水 '+m.carb+'g<br>纤维 '+(m.fiber||0)+'g · 维C '+(m.vc||0)+'mg · 钙 '+(m.ca||0)+'mg'+(m.note?' · '+esc(m.note):'')+'</div></div><div class="kc">'+m.kcal+' kcal</div><button class="del" data-del="'+m.id+'">删</button></div>';
   }).join(''):'<div class="empty" style="padding:16px 0">这天还没有膳食记录</div>';
   $$('#stMealList .del').forEach(b=>b.addEventListener('click',()=>{
     ledger.meals=ledger.meals.filter(m=>m.id!==b.dataset.del);
